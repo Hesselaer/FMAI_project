@@ -131,3 +131,7 @@ neural_clbf/systems/aerobench
 
 # Matlab files
 *.asv
+
+# Local course documents and notes (tracked upstream Markdown remains tracked)
+*.pdf
+*.md
