@@ -1,0 +1,58 @@
+{
+  "seed": 20261014,
+  "checkpoint": "saved_models/review/inverted_pendulum_clf.ckpt",
+  "checkpoint_sha256": "9c0179dd163b65cb1db488c0c37a748bd1df7428cf6d0a898c876e4731fbf4d1",
+  "solver": "CVXPY/CVXPYLayers",
+  "nominal_parameters": {
+    "m": 1.0,
+    "L": 1.0,
+    "b": 0.01
+  },
+  "simulation_dt_s": 0.01,
+  "observation_period_s": 0.05,
+  "duration_s": 3.0,
+  "state_order": [
+    "theta_rad",
+    "theta_dot_rad_s"
+  ],
+  "target": "closed-loop state after one observation period; controller action held within the period",
+  "uniform_state_bounds": {
+    "lower": [
+      -2.0,
+      -2.0
+    ],
+    "upper": [
+      2.0,
+      2.0
+    ]
+  },
+  "trajectory_initial_state_sampling": "equal counts from radial bands [0.05,0.45], [0.5,1.0], [1.0,1.45], with uniform direction",
+  "safety": "unsafe if norm([theta, theta_dot]) >= 1.5",
+  "split": "independent initial states and trajectories; no trajectory shared across train, val, test",
+  "split_info": {
+    "train": {
+      "episodes": 240,
+      "transitions": 14400,
+      "violating_episodes": 33,
+      "violating_fraction": 0.1375
+    },
+    "val": {
+      "episodes": 60,
+      "transitions": 3600,
+      "violating_episodes": 9,
+      "violating_fraction": 0.15
+    },
+    "test": {
+      "episodes": 60,
+      "transitions": 3600,
+      "violating_episodes": 8,
+      "violating_fraction": 0.13333333333333333
+    }
+  },
+  "uniform_samples_per_split": {
+    "train": 14400,
+    "val": 3600
+  },
+  "solver_inaccurate_warnings": 361,
+  "elapsed_wall_s": 52.024478084
+}
