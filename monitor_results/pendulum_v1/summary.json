@@ -1,0 +1,253 @@
+{
+  "test_data": "monitor_data/pendulum_v1/trajectory_test.npz",
+  "test_sha256": "14e0827ed2f2cf6a4cf4560d1c59dd0b97380fd10abfc5738353ebb165aefee0",
+  "observation_period_s": 0.05,
+  "horizon_steps": 20,
+  "horizon_s": 1.0,
+  "unsafe_when": "norm([theta, theta_dot]) >= 1.5",
+  "eligible_windows": "full future horizon recorded and current state safe",
+  "protocols": {
+    "common": "all monitors scored from observation step 2, once second-order Taylor has 3 observed states",
+    "native": "each monitor scored from its earliest available observation: step 0 for neural, 1 for first-order trend, 2 for second-order Taylor"
+  },
+  "event_detection": "warning before first unsafe state and no more than one horizon before it",
+  "paper_reference": "https://arxiv.org/abs/2412.16564",
+  "metrics": {
+    "common": {
+      "trajectory_neural": {
+        "eligible_observation_windows": 2299,
+        "confusion": {
+          "tp": 6,
+          "fp": 0,
+          "tn": 2293,
+          "fn": 0
+        },
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "assessable_violating_episodes": 5,
+        "violations_before_monitor_ready": 3,
+        "episodes_detected_before_first_violation": 5,
+        "episode_detection_rate": 1.0,
+        "episode_detection_rate_all_events": 0.625,
+        "safe_episodes_with_any_false_warning": 0,
+        "mean_first_warning_lead_s": 0.06,
+        "mean_time_to_violation_absolute_error_s": 0.0,
+        "state_prediction_rmse_by_step": {
+          "1": 0.0017534672132277476,
+          "5": 0.002914419900674771,
+          "10": 0.0035277916217066403,
+          "20": 0.004501936085062412
+        },
+        "median_update_time_us": 373.333,
+        "p95_update_time_us": 410.292
+      },
+      "uniform_neural": {
+        "eligible_observation_windows": 2299,
+        "confusion": {
+          "tp": 6,
+          "fp": 0,
+          "tn": 2293,
+          "fn": 0
+        },
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "assessable_violating_episodes": 5,
+        "violations_before_monitor_ready": 3,
+        "episodes_detected_before_first_violation": 5,
+        "episode_detection_rate": 1.0,
+        "episode_detection_rate_all_events": 0.625,
+        "safe_episodes_with_any_false_warning": 0,
+        "mean_first_warning_lead_s": 0.06,
+        "mean_time_to_violation_absolute_error_s": 0.0,
+        "state_prediction_rmse_by_step": {
+          "1": 0.002277794048050442,
+          "5": 0.004674294686535074,
+          "10": 0.0046420236426734564,
+          "20": 0.005258371394715305
+        },
+        "median_update_time_us": 370.375,
+        "p95_update_time_us": 407.9622
+      },
+      "taylor_degree_2": {
+        "eligible_observation_windows": 2299,
+        "confusion": {
+          "tp": 6,
+          "fp": 407,
+          "tn": 1886,
+          "fn": 0
+        },
+        "recall": 1.0,
+        "precision": 0.014527845036319613,
+        "false_positive_rate": 0.1774967291757523,
+        "specificity": 0.8225032708242477,
+        "assessable_violating_episodes": 5,
+        "violations_before_monitor_ready": 3,
+        "episodes_detected_before_first_violation": 5,
+        "episode_detection_rate": 1.0,
+        "episode_detection_rate_all_events": 0.625,
+        "safe_episodes_with_any_false_warning": 51,
+        "mean_first_warning_lead_s": 0.06,
+        "mean_time_to_violation_absolute_error_s": 0.0,
+        "state_prediction_rmse_by_step": {
+          "1": 0.006880956946455351,
+          "5": 0.09210092765443761,
+          "10": 0.5903172389366115,
+          "20": 3.1334007067352796
+        },
+        "median_update_time_us": 25.792,
+        "p95_update_time_us": 32.2911
+      },
+      "first_order_trend": {
+        "eligible_observation_windows": 2299,
+        "confusion": {
+          "tp": 6,
+          "fp": 138,
+          "tn": 2155,
+          "fn": 0
+        },
+        "recall": 1.0,
+        "precision": 0.041666666666666664,
+        "false_positive_rate": 0.06018316615787178,
+        "specificity": 0.9398168338421282,
+        "assessable_violating_episodes": 5,
+        "violations_before_monitor_ready": 3,
+        "episodes_detected_before_first_violation": 5,
+        "episode_detection_rate": 1.0,
+        "episode_detection_rate_all_events": 0.625,
+        "safe_episodes_with_any_false_warning": 38,
+        "mean_first_warning_lead_s": 0.06,
+        "mean_time_to_violation_absolute_error_s": 0.008333333333333333,
+        "state_prediction_rmse_by_step": {
+          "1": 0.016107522740753208,
+          "5": 0.17588639094731467,
+          "10": 0.4596566804489748,
+          "20": 1.0452148157043866
+        },
+        "median_update_time_us": 18.167,
+        "p95_update_time_us": 23.420199999999998
+      }
+    },
+    "native": {
+      "trajectory_neural": {
+        "eligible_observation_windows": 2419,
+        "confusion": {
+          "tp": 22,
+          "fp": 0,
+          "tn": 2397,
+          "fn": 0
+        },
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "assessable_violating_episodes": 8,
+        "violations_before_monitor_ready": 0,
+        "episodes_detected_before_first_violation": 8,
+        "episode_detection_rate": 1.0,
+        "episode_detection_rate_all_events": 1.0,
+        "safe_episodes_with_any_false_warning": 0,
+        "mean_first_warning_lead_s": 0.1375,
+        "mean_time_to_violation_absolute_error_s": 0.0,
+        "state_prediction_rmse_by_step": {
+          "1": 0.0017937818082249767,
+          "5": 0.002882893904412265,
+          "10": 0.003474347320097568,
+          "20": 0.0044144046748825225
+        },
+        "median_update_time_us": 372.291,
+        "p95_update_time_us": 401.333
+      },
+      "uniform_neural": {
+        "eligible_observation_windows": 2419,
+        "confusion": {
+          "tp": 22,
+          "fp": 0,
+          "tn": 2397,
+          "fn": 0
+        },
+        "recall": 1.0,
+        "precision": 1.0,
+        "false_positive_rate": 0.0,
+        "specificity": 1.0,
+        "assessable_violating_episodes": 8,
+        "violations_before_monitor_ready": 0,
+        "episodes_detected_before_first_violation": 8,
+        "episode_detection_rate": 1.0,
+        "episode_detection_rate_all_events": 1.0,
+        "safe_episodes_with_any_false_warning": 0,
+        "mean_first_warning_lead_s": 0.1375,
+        "mean_time_to_violation_absolute_error_s": 0.0,
+        "state_prediction_rmse_by_step": {
+          "1": 0.0022551583251671802,
+          "5": 0.004692910032621609,
+          "10": 0.004775961944055097,
+          "20": 0.005207357468029316
+        },
+        "median_update_time_us": 378.166,
+        "p95_update_time_us": 419.2952
+      },
+      "taylor_degree_2": {
+        "eligible_observation_windows": 2299,
+        "confusion": {
+          "tp": 6,
+          "fp": 407,
+          "tn": 1886,
+          "fn": 0
+        },
+        "recall": 1.0,
+        "precision": 0.014527845036319613,
+        "false_positive_rate": 0.1774967291757523,
+        "specificity": 0.8225032708242477,
+        "assessable_violating_episodes": 5,
+        "violations_before_monitor_ready": 3,
+        "episodes_detected_before_first_violation": 5,
+        "episode_detection_rate": 1.0,
+        "episode_detection_rate_all_events": 0.625,
+        "safe_episodes_with_any_false_warning": 51,
+        "mean_first_warning_lead_s": 0.06,
+        "mean_time_to_violation_absolute_error_s": 0.0,
+        "state_prediction_rmse_by_step": {
+          "1": 0.006880956946455351,
+          "5": 0.09210092765443761,
+          "10": 0.5903172389366115,
+          "20": 3.1334007067352796
+        },
+        "median_update_time_us": 24.584,
+        "p95_update_time_us": 31.349699999999984
+      },
+      "first_order_trend": {
+        "eligible_observation_windows": 2359,
+        "confusion": {
+          "tp": 14,
+          "fp": 177,
+          "tn": 2168,
+          "fn": 0
+        },
+        "recall": 1.0,
+        "precision": 0.07329842931937172,
+        "false_positive_rate": 0.07547974413646055,
+        "specificity": 0.9245202558635395,
+        "assessable_violating_episodes": 8,
+        "violations_before_monitor_ready": 0,
+        "episodes_detected_before_first_violation": 8,
+        "episode_detection_rate": 1.0,
+        "episode_detection_rate_all_events": 1.0,
+        "safe_episodes_with_any_false_warning": 39,
+        "mean_first_warning_lead_s": 0.0875,
+        "mean_time_to_violation_absolute_error_s": 0.02142857142857143,
+        "state_prediction_rmse_by_step": {
+          "1": 0.02185846642354276,
+          "5": 0.243655050669837,
+          "10": 0.6419726769462981,
+          "20": 1.4608667681375198
+        },
+        "median_update_time_us": 17.875,
+        "p95_update_time_us": 22.545199999999998
+      }
+    }
+  }
+}
