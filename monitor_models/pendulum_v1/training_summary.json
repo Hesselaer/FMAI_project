@@ -1,0 +1,38 @@
+{
+  "purpose": "one-step closed-loop dynamics prediction; monitor warnings not yet implemented",
+  "dataset_manifest_sha256": "0b6885fffb2373b14f5e27762b4c26234e68eb8887258706014b94ac2b967501",
+  "model": "2 -> hidden -> hidden -> 2 residual MLP with tanh activations",
+  "selection_rule": "lowest one-step RMSE on the same held-out trajectory validation pairs",
+  "test_data_used": false,
+  "settings": {
+    "epochs": 80,
+    "batch_size": 256,
+    "hidden_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-06,
+    "seed": 20261014
+  },
+  "persistence_trajectory_val_rmse": 0.0660395696759224,
+  "results": {
+    "trajectory": {
+      "training_pairs": 14400,
+      "source_validation_pairs": 3600,
+      "selection_validation_pairs": 3600,
+      "best_epoch": 76,
+      "trajectory_val_rmse": 0.0025649983435869217,
+      "source_val_rmse": 0.0025649983435869217,
+      "checkpoint": "trajectory_best.pt",
+      "history": "trajectory_history.csv"
+    },
+    "uniform": {
+      "training_pairs": 14400,
+      "source_validation_pairs": 3600,
+      "selection_validation_pairs": 3600,
+      "best_epoch": 77,
+      "trajectory_val_rmse": 0.002813350409269333,
+      "source_val_rmse": 0.004138309974223375,
+      "checkpoint": "uniform_best.pt",
+      "history": "uniform_history.csv"
+    }
+  }
+}
