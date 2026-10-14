@@ -135,3 +135,4 @@ neural_clbf/systems/aerobench
 # Local course documents and notes (tracked upstream Markdown remains tracked)
 *.pdf
 *.md
+!/PROJECT_PROGRESS.md
