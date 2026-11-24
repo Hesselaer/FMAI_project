@@ -126,6 +126,7 @@ venv.bak/
 
 # Project-specific
 logs/
+monitor_data/f16_v1/
 neural_clbf/systems/aerobench
 *devel*
 
