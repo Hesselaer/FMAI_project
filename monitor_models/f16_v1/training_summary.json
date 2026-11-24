@@ -1,0 +1,45 @@
+{
+  "purpose": "one-step closed-loop dynamics prediction on the 13 physical F-16 dims",
+  "model": "13 -> 128 -> 128 -> 13 residual MLP, tanh, numpy",
+  "selection_rule": "lowest one-step MSE on each model's OWN validation pairs, scaled per dimension by the std of the trajectory-val residuals (same scale for both models)",
+  "test_data_used": false,
+  "settings": {
+    "data_dir": "monitor_data\\f16_v1",
+    "output_dir": "monitor_models\\f16_v1",
+    "epochs": 60,
+    "batch_size": 256,
+    "hidden_size": 128,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-06,
+    "seed": 20261124
+  },
+  "persistence_trajectory_val_altitude_rmse_ft": 7.349433840754824,
+  "results": {
+    "trajectory": {
+      "training_pairs": 132458,
+      "best_epoch": 54,
+      "trajectory_val": {
+        "normalized_mse": 0.0812402569368032,
+        "altitude_rmse_ft": 0.34990583636586636
+      },
+      "source_val": {
+        "normalized_mse": 0.0812402569368032,
+        "altitude_rmse_ft": 0.34990583636586636
+      },
+      "checkpoint": "trajectory_best.npz"
+    },
+    "uniform": {
+      "training_pairs": 132458,
+      "best_epoch": 52,
+      "trajectory_val": {
+        "normalized_mse": 4.358259876500936,
+        "altitude_rmse_ft": 0.22595964492555176
+      },
+      "source_val": {
+        "normalized_mse": 1.51583443672251,
+        "altitude_rmse_ft": 0.2932324233147373
+      },
+      "checkpoint": "uniform_best.npz"
+    }
+  }
+}

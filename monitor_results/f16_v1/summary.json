@@ -1,0 +1,520 @@
+{
+  "data_dir": "monitor_data\\f16_v1",
+  "models_dir": "monitor_models\\f16_v1",
+  "unsafe_when": "alt < 1000.0 ft or alt > 45000.0 ft",
+  "step_s": 0.03333333333333333,
+  "windows": "same windows for every monitor, scored from step max(degrees)",
+  "metrics": {
+    "25": {
+      "neural_trajectory": {
+        "windows": 52252,
+        "confusion": {
+          "tp": 2291,
+          "fp": 84,
+          "fn": 71,
+          "tn": 49806
+        },
+        "percent_of_windows": {
+          "tp": 4.384521166653908,
+          "fp": 0.16075939676950166,
+          "fn": 0.13587996631707877,
+          "tn": 95.3188394702595
+        },
+        "tpr": 0.9699407281964437,
+        "tnr": 0.9983162958508719,
+        "fpr": 0.0016837041491280817,
+        "precision": 0.9646315789473684,
+        "q_ft_all_windows": 4.395559369491368,
+        "q_ft_positive_windows": 15.357827390669607,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.32823154539272353,
+          "10": 3.3364403984681616,
+          "25": 12.821488541425348
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 0.7872852233676976,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 2,
+        "median_update_time_us": 1014.9
+      },
+      "neural_uniform": {
+        "windows": 52252,
+        "confusion": {
+          "tp": 2356,
+          "fp": 165,
+          "fn": 6,
+          "tn": 49725
+        },
+        "percent_of_windows": {
+          "tp": 4.508918318916022,
+          "fp": 0.3157773865115211,
+          "fn": 0.011482814054964404,
+          "tn": 95.1638214805175
+        },
+        "tpr": 0.9974597798475868,
+        "tnr": 0.9966927239927841,
+        "fpr": 0.003307276007215875,
+        "precision": 0.9345497818326061,
+        "q_ft_all_windows": 3.897276178048117,
+        "q_ft_positive_windows": 13.42008581278563,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.23098118191332181,
+          "10": 2.3635557258328674,
+          "25": 11.499036471923937
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 0.8096219931271476,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 3,
+        "median_update_time_us": 1028.45
+      },
+      "taylor_degree_1": {
+        "windows": 52252,
+        "confusion": {
+          "tp": 2330,
+          "fp": 255,
+          "fn": 32,
+          "tn": 49635
+        },
+        "percent_of_windows": {
+          "tp": 4.459159458011176,
+          "fp": 0.48801959733598715,
+          "fn": 0.06124167495981015,
+          "tn": 94.99157926969302
+        },
+        "tpr": 0.9864521591871296,
+        "tnr": 0.9948887552615755,
+        "fpr": 0.005111244738424534,
+        "precision": 0.9013539651837524,
+        "q_ft_all_windows": 5.001201980942416,
+        "q_ft_positive_windows": 15.717882716786953,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.058666481258006345,
+          "10": 3.2214627301655505,
+          "25": 18.720307781831806
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 0.8006872852233676,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 5,
+        "median_update_time_us": 28.3
+      },
+      "taylor_degree_2": {
+        "windows": 52252,
+        "confusion": {
+          "tp": 2361,
+          "fp": 40,
+          "fn": 1,
+          "tn": 49850
+        },
+        "percent_of_windows": {
+          "tp": 4.518487330628493,
+          "fp": 0.0765520936997627,
+          "fn": 0.0019138023424940672,
+          "tn": 95.40304677332925
+        },
+        "tpr": 0.9995766299745978,
+        "tnr": 0.9991982361194628,
+        "fpr": 0.0008017638805371818,
+        "precision": 0.9833402748854644,
+        "q_ft_all_windows": 1.1807637171222214,
+        "q_ft_positive_windows": 3.623912866190265,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.029451164016547796,
+          "10": 0.6406269103244421,
+          "25": 6.722299666804322
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 0.8113402061855669,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 1,
+        "median_update_time_us": 53.5
+      },
+      "taylor_degree_3": {
+        "windows": 52252,
+        "confusion": {
+          "tp": 2355,
+          "fp": 31,
+          "fn": 7,
+          "tn": 49859
+        },
+        "percent_of_windows": {
+          "tp": 4.507004516573528,
+          "fp": 0.059327872617316084,
+          "fn": 0.01339661639745847,
+          "tn": 95.4202709944117
+        },
+        "tpr": 0.9970364098221846,
+        "tnr": 0.9993786329925837,
+        "fpr": 0.0006213670074163159,
+        "precision": 0.9870075440067058,
+        "q_ft_all_windows": 1.0274458846767476,
+        "q_ft_positive_windows": 3.0679776813228243,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.029382449327135192,
+          "10": 0.35582438800575755,
+          "25": 5.457733853745223
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 0.8092783505154638,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 2,
+        "median_update_time_us": 84.75
+      }
+    },
+    "50": {
+      "neural_trajectory": {
+        "windows": 49240,
+        "confusion": {
+          "tp": 4017,
+          "fp": 228,
+          "fn": 342,
+          "tn": 44653
+        },
+        "percent_of_windows": {
+          "tp": 8.15800162469537,
+          "fp": 0.46303818034118605,
+          "fn": 0.6945572705117791,
+          "tn": 90.68440292445166
+        },
+        "tpr": 0.9215416379903648,
+        "tnr": 0.9949198992892315,
+        "fpr": 0.005080100710768477,
+        "precision": 0.9462897526501767,
+        "q_ft_all_windows": 18.130988606024562,
+        "q_ft_positive_windows": 67.16022500646382,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.33345265262939555,
+          "10": 3.374467623566689,
+          "25": 13.14113930198704,
+          "50": 51.06564876378308
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 1.3893470790378006,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 6,
+        "median_update_time_us": 2031.75
+      },
+      "neural_uniform": {
+        "windows": 49240,
+        "confusion": {
+          "tp": 4345,
+          "fp": 657,
+          "fn": 14,
+          "tn": 44224
+        },
+        "percent_of_windows": {
+          "tp": 8.82412672623883,
+          "fp": 1.334281072298944,
+          "fn": 0.02843216896831844,
+          "tn": 89.81316003249391
+        },
+        "tpr": 0.9967882541867401,
+        "tnr": 0.9853612887413382,
+        "fpr": 0.014638711258661794,
+        "precision": 0.8686525389844062,
+        "q_ft_all_windows": 15.61522829970798,
+        "q_ft_positive_windows": 48.64457609503552,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.23391067646327066,
+          "10": 2.392674163960497,
+          "25": 11.765019563452936,
+          "50": 55.121636757427176
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 1.4931271477663228,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 11,
+        "median_update_time_us": 2035.8
+      },
+      "taylor_degree_1": {
+        "windows": 49240,
+        "confusion": {
+          "tp": 4274,
+          "fp": 847,
+          "fn": 85,
+          "tn": 44034
+        },
+        "percent_of_windows": {
+          "tp": 8.679935012185215,
+          "fp": 1.7201462225832655,
+          "fn": 0.17262388302193338,
+          "tn": 89.42729488220958
+        },
+        "tpr": 0.9805001147052076,
+        "tnr": 0.9811278714823645,
+        "fpr": 0.018872128517635527,
+        "precision": 0.8346026166764304,
+        "q_ft_all_windows": 20.928372979783894,
+        "q_ft_positive_windows": 57.00710300284533,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.06039631382157746,
+          "10": 3.3164029249586773,
+          "25": 19.271143046934718,
+          "50": 72.39148899898538
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 1.4687285223367694,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 15,
+        "median_update_time_us": 28.5
+      },
+      "taylor_degree_2": {
+        "windows": 49240,
+        "confusion": {
+          "tp": 4358,
+          "fp": 302,
+          "fn": 1,
+          "tn": 44579
+        },
+        "percent_of_windows": {
+          "tp": 8.850528025995127,
+          "fp": 0.6133225020308692,
+          "fn": 0.0020308692120227455,
+          "tn": 90.53411860276198
+        },
+        "tpr": 0.9997705895847672,
+        "tnr": 0.9932710946725786,
+        "fpr": 0.006728905327421404,
+        "precision": 0.9351931330472103,
+        "q_ft_all_windows": 8.361067534810058,
+        "q_ft_positive_windows": 25.57124379852218,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.03031950832893251,
+          "10": 0.6598096504988169,
+          "25": 6.924655036597059,
+          "50": 42.294655724464995
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 1.4975945017182128,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 9,
+        "median_update_time_us": 54.1
+      },
+      "taylor_degree_3": {
+        "windows": 49240,
+        "confusion": {
+          "tp": 4310,
+          "fp": 328,
+          "fn": 49,
+          "tn": 44553
+        },
+        "percent_of_windows": {
+          "tp": 8.753046303818033,
+          "fp": 0.6661251015434606,
+          "fn": 0.09951259138911454,
+          "tn": 90.48131600324939
+        },
+        "tpr": 0.9887588896535903,
+        "tnr": 0.9926917849424033,
+        "fpr": 0.007308215057596756,
+        "precision": 0.9292798620094869,
+        "q_ft_all_windows": 9.682585172410453,
+        "q_ft_positive_windows": 27.834578760229792,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.030248687463882415,
+          "10": 0.3659153250064567,
+          "25": 5.616008176907712,
+          "50": 53.54479427022137
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 1.4938144329896907,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 15,
+        "median_update_time_us": 86.2
+      }
+    },
+    "100": {
+      "neural_trajectory": {
+        "windows": 43360,
+        "confusion": {
+          "tp": 6132,
+          "fp": 702,
+          "fn": 776,
+          "tn": 35750
+        },
+        "percent_of_windows": {
+          "tp": 14.142066420664207,
+          "fp": 1.6190036900369005,
+          "fn": 1.7896678966789668,
+          "tn": 82.44926199261992
+        },
+        "tpr": 0.8876664736537349,
+        "tnr": 0.9807417974322397,
+        "fpr": 0.01925820256776034,
+        "precision": 0.897278314310799,
+        "q_ft_all_windows": 58.46165125771899,
+        "q_ft_positive_windows": 211.3702213689273,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.3460328199736838,
+          "10": 3.4787626582268536,
+          "25": 13.835351333579233,
+          "100": 158.75655717780617
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 2.127147766323024,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 18,
+        "median_update_time_us": 4074.95
+      },
+      "neural_uniform": {
+        "windows": 43360,
+        "confusion": {
+          "tp": 6882,
+          "fp": 2149,
+          "fn": 26,
+          "tn": 34303
+        },
+        "percent_of_windows": {
+          "tp": 15.871771217712178,
+          "fp": 4.956180811808118,
+          "fn": 0.05996309963099631,
+          "tn": 79.1120848708487
+        },
+        "tpr": 0.9962362478286045,
+        "tnr": 0.9410457588061012,
+        "fpr": 0.058954241193898825,
+        "precision": 0.7620418558299191,
+        "q_ft_all_windows": 80.47302011715836,
+        "q_ft_positive_windows": 215.65662362507962,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.24185974591586862,
+          "10": 2.4707593415817426,
+          "25": 12.365235500452142,
+          "100": 236.9854464942649
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 2.3649484536082475,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 29,
+        "median_update_time_us": 4008.7
+      },
+      "taylor_degree_1": {
+        "windows": 43360,
+        "confusion": {
+          "tp": 6773,
+          "fp": 2508,
+          "fn": 135,
+          "tn": 33944
+        },
+        "percent_of_windows": {
+          "tp": 15.620387453874539,
+          "fp": 5.784132841328414,
+          "fn": 0.31134686346863466,
+          "tn": 78.28413284132841
+        },
+        "tpr": 0.9804574406485235,
+        "tnr": 0.9311971908262922,
+        "fpr": 0.06880280917370789,
+        "precision": 0.7297704988686564,
+        "q_ft_all_windows": 95.56255600381938,
+        "q_ft_positive_windows": 228.49649812723118,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.06429119977117974,
+          "10": 3.530332097737255,
+          "25": 20.513769556247862,
+          "100": 275.32855023198266
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 2.3274914089347076,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 33,
+        "median_update_time_us": 29.2
+      },
+      "taylor_degree_2": {
+        "windows": 43360,
+        "confusion": {
+          "tp": 6905,
+          "fp": 1659,
+          "fn": 3,
+          "tn": 34793
+        },
+        "percent_of_windows": {
+          "tp": 15.924815498154981,
+          "fp": 3.8261070110701105,
+          "fn": 0.006918819188191882,
+          "tn": 80.24215867158672
+        },
+        "tpr": 0.9995657209033005,
+        "tnr": 0.9544880939317458,
+        "fpr": 0.04551190606825414,
+        "precision": 0.806282111163008,
+        "q_ft_all_windows": 68.18609861757476,
+        "q_ft_positive_windows": 186.35311283604105,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.03227514400415426,
+          "10": 0.7027933079195331,
+          "25": 7.3762326741434014,
+          "100": 259.65342880247664
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 2.372852233676976,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 33,
+        "median_update_time_us": 54.8
+      },
+      "taylor_degree_3": {
+        "windows": 43360,
+        "confusion": {
+          "tp": 6799,
+          "fp": 2072,
+          "fn": 109,
+          "tn": 34380
+        },
+        "percent_of_windows": {
+          "tp": 15.680350553505535,
+          "fp": 4.77859778597786,
+          "fn": 0.2513837638376384,
+          "tn": 79.28966789667896
+        },
+        "tpr": 0.9842211928199189,
+        "tnr": 0.9431581257544168,
+        "fpr": 0.056841874245583235,
+        "precision": 0.7664299402547627,
+        "q_ft_all_windows": 92.15242804227566,
+        "q_ft_positive_windows": 182.41994308529803,
+        "altitude_rmse_ft_by_step": {
+          "1": 0.0321994862201935,
+          "10": 0.38887883617510405,
+          "25": 5.973875206950636,
+          "100": 505.7299920078348
+        },
+        "violating_episodes": 97,
+        "assessable_violating_episodes": 97,
+        "detected_before_first_violation": 97,
+        "mean_first_warning_lead_s": 2.372508591065292,
+        "safe_episodes": 103,
+        "safe_episodes_with_any_warning": 50,
+        "median_update_time_us": 90.95
+      }
+    }
+  }
+}
