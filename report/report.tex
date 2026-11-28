@@ -1,0 +1,297 @@
+\documentclass[10pt]{article}
+\usepackage{overall_style,times,natbib}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\title{Neural-Network-Based Monitoring of\newline Black-Box Dynamical Systems}
+\author{Yuvan Singh \\
+s5003733 \And
+Anass el Guermat \\
+s3346668 \And
+Hessel Sieburgh \\
+s3169758}
+\iclrfinalcopy
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+We study neural networks as predictors for safety monitoring of a black-box
+controlled system. We train separate dynamics models on closed-loop trajectories
+and uniformly sampled states, then compare their warnings with Taylor
+extrapolation on the AeroBench F-16 simulator. Across 200 test episodes, the two
+data-generation procedures produce a trade-off: the uniformly trained network
+detects more violating windows, while the trajectory-trained network produces
+fewer false warnings. Degree-2 Taylor has lower quantitative safety-prediction
+error than either network at a 50-step horizon and achieves higher sensitivity
+and a lower false-positive rate than the uniformly trained network. These
+results support learned prediction as a basis for warnings on this benchmark,
+but show no general advantage over Taylor extrapolation. The evaluation uses
+recorded observation windows and provides no formal guarantee of future safety.
+\end{abstract}
+
+\section{Introduction}
+
+A predictive monitor observes a running system and estimates whether it will
+violate a safety property in the near future. We consider systems whose dynamics
+and controller are unavailable to the monitor. The monitor can observe states,
+but must make its predictions without evaluating the underlying equations or
+querying the controller.
+
+When a system model is unavailable, a safety property can still be checked on
+observations and predicted trajectories. The property gives a precise criterion
+for issuing a warning, but the warning also depends on the accuracy of the
+predictor. This distinction matters for learned dynamics: a low training error
+does not guarantee that a future violation will be detected.
+
+Our research question is how trajectory-based and uniform training affect
+neural prediction error and warning quality, and how these predictors compare
+with Taylor extrapolation. We compare two ways of collecting training data: consecutive
+states from the behaviours that the monitor will observe, and uniformly sampled
+states with their one-step successors. Both models are evaluated on the same
+simulated flights. Taylor extrapolation provides a baseline that needs no
+separate training dataset.
+
+The learned component predicts the controlled system's behaviour; it does not
+control the aircraft. We compare prediction error and warnings, including false
+positives, false negatives, lead time and runtime. A good fit to individual
+transitions need not give good predictions over an entire warning horizon.
+
+We construct two learned dynamics models and use their predicted trajectories
+to evaluate an altitude safety property and estimate time to violation. We
+compare both monitors with three Taylor predictors on common observation
+windows from the F-16 benchmark. The comparison measures prediction error,
+warning quality, lead time and prediction cost, and examines how the results
+change with the horizon.
+
+\section{Background and Related Work}
+
+\citet{henzinger2024predictive} introduce Taylor-based predictive monitoring
+(TPM). Their method estimates derivatives from recent observations using
+backward differences, then predicts future states with a Taylor polynomial.
+Their evaluation includes an F-16 benchmark and a first-order time-to-collision
+baseline. We compare learned dynamics with this form of extrapolation.
+
+AeroBench provides the F-16 simulation used here. The benchmark combines
+nonlinear aircraft dynamics, controller integrators and discrete manoeuvre logic
+\citep{heidlauf2018verification}. Our implementation starts from the
+\texttt{neural\_clbf} codebase associated with \citet{dawson2022safe}. That work
+learns certificates for feedback control. We use the software as a starting
+point for monitoring and do not claim a safety certificate for our predictors.
+
+\section{Problem Formulation}
+
+Let $x_k\in\mathbb{R}^{13}$ be the observed physical state at time
+$t_k=k\Delta t$, where $\Delta t=1/30$ seconds. The simulator has three additional
+controller integrator variables, and the ground collision avoidance system
+(GCAS) has a discrete mode. These are hidden from the neural predictor, so the
+next physical state need not be determined by $x_k$ alone.
+
+Write $a(x)$ for altitude in feet. We define the signed safety margin
+\[
+    \rho(x)=\min\{a(x)-1000,\;45000-a(x)\}.
+\]
+A state is safe when $\rho(x)\geq 0$. A violation therefore means leaving the
+specified altitude band; it does not necessarily mean a collision with the ground.
+
+At each observation the monitor predicts $H$ future states. It warns when
+\[
+    \widehat{d}_k=\min_{1\leq j\leq H}\rho(\widehat{x}_{k+j})<0.
+\]
+The first predicted violating step gives an estimated time to violation,
+$\widehat{\tau}_k=\Delta t\min\{j:\rho(\widehat{x}_{k+j})<0\}$, when the set is
+nonempty. The monitor makes no intervention in the experiments reported here.
+
+\section{Approach}
+
+\subsection{Training data}
+
+The trajectory dataset contains consecutive state pairs from AeroBench flights.
+The data generator defaults to 300 training, 60 validation and 200 test
+flights, each lasting up to 15 seconds. It samples initial altitudes between
+1200 and 3500 ft, airspeeds between 450 and 650 ft/s, and random attitudes.
+Flights start in GCAS \texttt{waiting} mode with the \texttt{old} controller gains.
+These are the generator defaults; their correspondence with the configuration
+used to generate the evaluated dataset has not been verified.
+
+For uniform data, we draw physical states from the coordinate-wise bounding box
+of the training trajectories and simulate one step to obtain each target.
+Failed transitions are redrawn. This procedure mixes the GCAS \texttt{roll},
+\texttt{pull} and \texttt{standby} modes and resets the controller integrators for
+each draw. The training summary records 132,458 pairs for each source. Simulator
+access is used to generate training targets; the predictors do not query the
+simulator when issuing warnings.
+
+The two procedures also differ in their hidden controller states. Thus equal
+pair counts do not make this a comparison of physical-state sampling alone.
+Uniform samples can also combine coordinates that rarely occur together in flight.
+
+\subsection{Neural predictors}
+
+Both baseline models are residual networks with dimensions
+$13\rightarrow128\rightarrow128\rightarrow13$ and tanh hidden activations.
+They predict the change in state over one observation interval and add it to
+the current state. Inputs and state changes are standardised using each model's
+training data. The loss is mean squared error in the standardised residuals.
+
+Both models start from the same weights and train with Adam for 60 epochs,
+batch size 256, learning rate $10^{-3}$ and weight decay $10^{-6}$.
+Each model's checkpoint is selected on validation pairs
+from its own data source, using a common scale from trajectory-validation
+residuals. Test data are excluded from training and checkpoint selection.
+
+To predict beyond one step, the model repeatedly feeds its own predicted state
+back as input. This can accumulate errors that are not directly penalised by
+the one-step training loss.
+
+\subsection{Taylor baseline}
+
+We evaluate Taylor degrees 1, 2 and 3 using respectively two, three and four
+observations. The predictor estimates derivatives with backward differences and
+evaluates the Taylor polynomial at the future sampling times. Degree 1 is a
+constant-trend predictor. Since our property depends only on altitude, the
+Taylor implementation predicts altitude alone, while the networks predict all
+13 physical variables.
+
+\section{Evaluation}
+
+\subsection{Protocol and metrics}
+
+We evaluate the predictors on recorded windows from 200 F-16 test episodes,
+including 97 with an altitude violation. Prediction horizons are 25, 50 and 100
+steps, approximately 0.83, 1.67 and 3.33 seconds.
+
+Within each horizon, every monitor is scored on identical windows. The current
+state must be safe, enough history must exist for degree-3 Taylor, and the whole
+future horizon must be recorded. There are 52,252 eligible windows at $H=25$,
+49,240 at $H=50$ and 43,360 at $H=100$.
+
+A warning is a true positive if a real violation occurs within its horizon,
+and a false positive otherwise. A positive window without a warning is a false
+negative. We report sensitivity $\mathrm{TPR}=\mathrm{TP}/(\mathrm{TP}+\mathrm{FN})$
+and false-positive rate
+$\mathrm{FPR}=\mathrm{FP}/(\mathrm{FP}+\mathrm{TN})$; specificity is $1-\mathrm{FPR}$.
+Counts refer to observation windows, not distinct episodes. A violation after
+its warning's horizon does not turn a false positive into a true positive.
+
+For quantitative accuracy, let $d_k$ be the minimum actual safety margin over
+the next $H$ samples. We compute
+\[
+    Q=\frac{1}{N}\sum_k|\widehat{d}_k-d_k|.
+\]
+Smaller $Q$ is better. We also record altitude RMSE at the horizon, whether an
+episode receives any warning before its first violation, the corresponding
+warning lead time, and median prediction time per window.
+
+\subsection{Results}
+
+\begin{table}[ht]
+\centering
+\caption{Results at $H=50$ on 49,240 common windows. Rates are percentages;
+$Q$ is mean minimum-margin prediction error in feet.}
+\label{tab:baseline}
+\begin{tabular}{lrrrrrr}
+\toprule
+Predictor & TP & FP & FN & TPR & FPR & $Q$ \\
+\midrule
+NN trajectory & 4017 & 228 & 342 & 92.15 & 0.51 & 18.13 \\
+NN uniform & 4345 & 657 & 14 & 99.68 & 1.46 & 15.62 \\
+Taylor $l=1$ & 4274 & 847 & 85 & 98.05 & 1.89 & 20.93 \\
+Taylor $l=2$ & 4358 & 302 & 1 & 99.98 & 0.67 & 8.36 \\
+Taylor $l=3$ & 4310 & 328 & 49 & 98.88 & 0.73 & 9.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Uniform training misses fewer positive windows than trajectory training, but
+produces more false warnings (Table~\ref{tab:baseline}). Its $Q$ is lower, while
+its end-of-horizon altitude RMSE is slightly higher: 55.12 ft compared with
+51.07 ft. The ranking therefore depends on which error we measure.
+
+Degree-2 Taylor has the lowest $Q$ at this horizon and misses only one positive
+window. The trajectory network has fewer false warnings, but misses 342
+positive windows. Compared with the uniform network, degree-2 Taylor has higher
+sensitivity, a lower false-positive rate and lower $Q$. The learned predictors
+therefore provide no general improvement over Taylor on these measures.
+
+The comparison also changes with the horizon. At $H=100$, the uniform network
+retains higher sensitivity, but has both higher FPR (5.90\% versus 1.93\%) and
+higher $Q$ (80.47 ft versus 58.46 ft) than the trajectory network. Different
+horizons have different eligible windows, which must be kept in mind when
+comparing these values.
+
+All five predictors warn before the first violation in all 97 violating
+episodes at $H=50$. Their mean first-warning lead times range from 1.389 to
+1.498 seconds. This does not contradict the missed-window counts: a single
+correct warning is enough to detect an episode.
+
+The median prediction times at $H=50$ are about 2.03 ms for both networks
+and 0.029--0.086 ms for Taylor. These measure prediction only, not the complete
+monitoring loop. They also compare a 13-dimensional rollout with an
+altitude-only predictor. Hardware and numerical-library settings are not
+documented in the available timing summaries, which limits reproducibility
+and comparison with other implementations.
+
+\section{Discussion and Limitations}
+
+The hidden GCAS mode and integrator states limit what a current-state predictor
+can infer. The training procedures also use different hidden controller states,
+so the observed differences cannot be attributed to physical-state sampling
+alone. Matching these hidden-state distributions would help isolate the effect
+of the sampling procedure.
+
+Observation history and multi-step training are possible ways to address the
+missing controller state and accumulated rollout error. We have implemented
+two trajectory-only extensions: a model that predicts from the last four
+observations, and a model with the same input trained through 25 successive
+predictions. Their performance is outside the scope of the reported evaluation.
+Independent uniform pairs do not provide the sequences needed to train these
+models. Comparing them with the one-step predictors would also require a common
+checkpoint-selection criterion.
+
+Consecutive training pairs and overlapping test windows are correlated.
+Window counts are therefore not counts of independent trials. The results do
+not quantify variation across training seeds or episode-level uncertainty.
+Repeated training runs and uncertainty estimates based on episodes would help
+assess how stable the observed differences are.
+
+Our percentages use eligible windows. The original paper uses total simulation
+steps for its confusion-count percentages, and its quantitative distance
+convention has not been reconciled with our signed-margin definition
+\citep{henzinger2024predictive}. Our comparison therefore uses predictors
+evaluated on common data rather than treating the paper's published numbers
+as directly comparable results.
+
+The F-16 evaluation uses recorded observation windows and measures prediction
+cost rather than the latency of a complete online monitoring loop. Although the
+warning rule defines an estimated time to violation, the reported lead times
+measure how early a warning occurs, not the accuracy of that estimate. The
+evaluation therefore establishes neither end-to-end online performance nor
+time-to-violation accuracy. None of these predictors certifies safety between
+samples or proves that acting on a warning would prevent a violation.
+
+\section{Conclusion}
+
+The two data-generation procedures lead to different warning behaviour on the
+F-16 benchmark. At a 50-step horizon, the uniformly trained network detects
+99.68\% of violating windows, compared with 92.15\% for the trajectory-trained
+network, but its false-positive rate is higher: 1.46\% compared with 0.51\%.
+Both networks issue a warning before the first violation in all 97 violating
+test episodes. This episode-level result does not remove the differences in
+their window-level warnings.
+
+Neural prediction supports warnings in this evaluation, but offers no general
+advantage over Taylor extrapolation. Degree-2 Taylor has lower minimum-margin
+prediction error than either network, and higher sensitivity and a lower
+false-positive rate than the uniform network. Choosing between it and the
+trajectory network depends on the costs of missed violations and false warnings.
+Further work should evaluate observation history, multi-step training and
+end-to-end online performance.
+
+\clearpage
+\bibliography{references}
+\bibliographystyle{reference_style}
+\end{document}
