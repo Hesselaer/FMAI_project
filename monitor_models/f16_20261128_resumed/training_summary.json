@@ -1,0 +1,84 @@
+{
+  "settings": {
+    "data_dir": "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_data/f16_20261128_resumed",
+    "output_dir": "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_models/f16_20261128_resumed",
+    "variants": [
+      "trajectory_one_step",
+      "uniform_one_step",
+      "trajectory_history",
+      "trajectory_rollout"
+    ],
+    "epochs": 60,
+    "batch_size": 256,
+    "hidden_size": 128,
+    "history": 4,
+    "rollout_steps": 25,
+    "validation_horizon": 50,
+    "sequence_stride": 1,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-06,
+    "gradient_clip": 10.0,
+    "seed": 20261124
+  },
+  "selection_rule": "lowest altitude RMSE at validation_horizon on common trajectory-validation windows",
+  "test_data_used": false,
+  "data_generation_changed": false,
+  "comparison": "trajectory_one_step versus uniform_one_step; history/rollout are trajectory-only ablations",
+  "training_loss": "MSE scaled by each model's training one-step residual standard deviations",
+  "files_sha256": {
+    "trajectory_train.npz": "437ca218eb7a5c47bbfbe2ff306a001e27a763a4cfc8eb94521305632a9606c8",
+    "trajectory_train_pairs.npz": "ba9187acf7b9e0672a13009a5325488606be3a50b5ff4a6951e190596c18a6ef",
+    "trajectory_val.npz": "68d283226ffc58a1504dfbb0c380d9b86fd2568aa4ab4438aaa2738bed856db1",
+    "uniform_train_pairs.npz": "a1d04bfb62a489db7790da08306fa5014e034aa5936c6628579ee49ee299ddd2"
+  },
+  "results": {
+    "trajectory_one_step": {
+      "source": "trajectory",
+      "history_steps": 1,
+      "training_horizon_steps": 1,
+      "training_examples": 132458,
+      "model_type": "one_step",
+      "best_epoch": 11,
+      "validation_altitude_rmse_at_horizon_ft": 37.2349405107974,
+      "checkpoint": "trajectory_one_step_best.npz",
+      "checkpoint_sha256": "cb4b07010c49ed420803c4a6c13c803036d5a8e9011dc099a7744a1a477709ab",
+      "elapsed_wall_s": 225.35488390922546
+    },
+    "uniform_one_step": {
+      "source": "uniform",
+      "history_steps": 1,
+      "training_horizon_steps": 1,
+      "training_examples": 132458,
+      "model_type": "one_step",
+      "best_epoch": 55,
+      "validation_altitude_rmse_at_horizon_ft": 61.82982360153356,
+      "checkpoint": "uniform_one_step_best.npz",
+      "checkpoint_sha256": "79a236889b88b6103e658746ec95255009708b1209a867022e84e6c0d077f965",
+      "elapsed_wall_s": 224.1208062171936
+    },
+    "trajectory_history": {
+      "source": "trajectory",
+      "history_steps": 4,
+      "training_horizon_steps": 1,
+      "training_examples": 124358,
+      "model_type": "sequence",
+      "best_epoch": 52,
+      "validation_altitude_rmse_at_horizon_ft": 45.936977192799525,
+      "checkpoint": "trajectory_history_best.npz",
+      "checkpoint_sha256": "fbcc08ac1b05f0c1ecbb57b608d685bc4b6d8c7e1a8d39f78a877e7eaffafe9e",
+      "elapsed_wall_s": 268.2643618583679
+    },
+    "trajectory_rollout": {
+      "source": "trajectory",
+      "history_steps": 4,
+      "training_horizon_steps": 25,
+      "training_examples": 124358,
+      "model_type": "sequence",
+      "best_epoch": 60,
+      "validation_altitude_rmse_at_horizon_ft": 14.07720612688104,
+      "checkpoint": "trajectory_rollout_best.npz",
+      "checkpoint_sha256": "0994e28aeb34bd8cd7db9f5c5d8320d92ee089e4eda063ac930cd6f67f09d98e",
+      "elapsed_wall_s": 1368.6610300540924
+    }
+  }
+}

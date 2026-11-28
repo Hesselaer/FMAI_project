@@ -29,13 +29,22 @@ from neural_clbf.evaluation.eval_f16_paper_metrics import (
     taylor_predict,
 )
 from neural_clbf.evaluation.numpy_dynamics import NumpyResidualMLP
+from neural_clbf.evaluation.sequence_dynamics import SequenceResidualMLP
 
 N_PHYSICAL = 13
 
 
+def observed_inputs(model, states, ep, ts):
+    """Build each input using only observations at or before its warning time."""
+    if isinstance(model, SequenceResidualMLP):
+        offsets = np.arange(1 - model.history, 1)
+        return states[ep, ts[:, None] + offsets, :N_PHYSICAL]
+    return states[ep, ts, :N_PHYSICAL]
+
+
 def neural_predictions(model, states, windows, horizon, chunk=20000):
     """Predicted altitude arrays, one per episode group in `windows`, same order."""
-    x0 = np.concatenate([states[ep, ts, :N_PHYSICAL] for ep, ts, _ in windows])
+    x0 = np.concatenate([observed_inputs(model, states, ep, ts) for ep, ts, _ in windows])
     altitude = np.empty((len(x0), horizon))
     for start in range(0, len(x0), chunk):
         rolled = model.rollout(x0[start : start + chunk], horizon)
@@ -50,7 +59,7 @@ def neural_predictions(model, states, windows, horizon, chunk=20000):
 def time_neural_update(model, states, windows, horizon, n=200):
     """Median microseconds for one single-window update (current state -> h predictions)."""
     ep, ts, _ = windows[0]
-    xs = states[ep, ts[:n], :N_PHYSICAL]
+    xs = observed_inputs(model, states, ep, ts[:n])
     times = []
     for x in xs:
         t0 = time.perf_counter_ns()
@@ -74,6 +83,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--data-dir", type=Path, default=Path("monitor_data/f16_v1"))
     p.add_argument("--models-dir", type=Path, default=Path("monitor_models/f16_v1"))
+    p.add_argument("--variants-dir", type=Path, help="evaluate a train_f16_monitor_variants run instead of the original two models")
     p.add_argument("--output-dir", type=Path, default=Path("monitor_results/f16_v1"))
     p.add_argument("--degrees", type=int, nargs="+", default=[1, 2, 3])
     p.add_argument("--horizons", type=int, nargs="+", default=[25, 50, 100])
@@ -83,11 +93,20 @@ def main():
 
     with np.load(args.data_dir / "trajectory_test.npz") as d:
         states, lengths = d["states"].astype(np.float64), d["lengths"]
-    models = {
-        "neural_trajectory": NumpyResidualMLP.load(args.models_dir / "trajectory_best.npz"),
-        "neural_uniform": NumpyResidualMLP.load(args.models_dir / "uniform_best.npz"),
-    }
-    min_history = max(args.degrees)
+    if args.variants_dir is not None:
+        training = json.loads((args.variants_dir / "training_summary.json").read_text())
+        models = {}
+        for name, info in training["results"].items():
+            cls = SequenceResidualMLP if info["model_type"] == "sequence" else NumpyResidualMLP
+            models[name] = cls.load(args.variants_dir / info["checkpoint"])
+        if not models:
+            p.error("No completed variants found")
+    else:
+        models = {
+            "neural_trajectory": NumpyResidualMLP.load(args.models_dir / "trajectory_best.npz"),
+            "neural_uniform": NumpyResidualMLP.load(args.models_dir / "uniform_best.npz"),
+        }
+    min_history = max(*args.degrees, *(getattr(model, "history", 1) - 1 for model in models.values()))
     args.output_dir.mkdir(parents=True, exist_ok=True)
     results = {}
     for horizon in args.horizons:
@@ -119,10 +138,11 @@ def main():
             )
     summary = {
         "data_dir": str(args.data_dir),
-        "models_dir": str(args.models_dir),
+        "models_dir": str(args.variants_dir or args.models_dir),
         "unsafe_when": f"alt < {args.alt_floor} ft or alt > {args.alt_ceiling} ft",
         "step_s": STEP,
-        "windows": "same windows for every monitor, scored from step max(degrees)",
+        "windows": "same windows for every monitor, after all history requirements are met",
+        "min_history_steps": min_history,
         "metrics": results,
     }
     (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

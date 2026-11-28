@@ -1,0 +1,120 @@
+{
+  "run_id": "f16_20261128_resumed",
+  "started_unix": 1795891111.322628,
+  "python": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "executable": "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/.venv39/bin/python",
+  "platform": "macOS-27.2-arm64-arm-64bit",
+  "cpu_count": 12,
+  "thread_settings": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "paths": {
+    "data": "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_data/f16_20261128_resumed",
+    "models": "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_models/f16_20261128_resumed",
+    "results": "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_results/f16_20261128_resumed",
+    "run": "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_runs/f16_20261128_resumed"
+  },
+  "source_sha256": {
+    "neural_clbf/evaluation/__init__.py": "aee50b3d023b039c7116109895cdbe61a93b7869da6ea0984da85862fc5b3ed7",
+    "neural_clbf/evaluation/eval_autorally.py": "81c1b4c223313bc6b62e6633eadf2ebb7bbf475920bee82e37c3693b47c02df9",
+    "neural_clbf/evaluation/eval_f16_neural_monitors.py": "89b6d24c799449eb60c2039f46dd2339eaaabf8427ab0bb8bc26f104f1f6bc1a",
+    "neural_clbf/evaluation/eval_f16_paper_metrics.py": "66e69d6afe1f67e1455bd653ce5b61436fd57d7fc2d1033df8e65247f31badf7",
+    "neural_clbf/evaluation/eval_inverted_pendulum.py": "1c83ec91de50dde8ff90ced904c965eaec947bf77fc540d6015ee37c77f3a5f2",
+    "neural_clbf/evaluation/eval_linear_satellite.py": "604ad6c21fdaf4786085e608d98e02e06814f75fba4000fda36b7efb6c4b3275",
+    "neural_clbf/evaluation/eval_pendulum_monitors.py": "5c44efc7ad1b5198de045f4649d7b7e8c65fe2a8cf46c4dca2e6c518304b4836",
+    "neural_clbf/evaluation/eval_single_track_car.py": "48dea2beed73aea236c2d844ff012662e116959a6607b7e26537af91c974c859",
+    "neural_clbf/evaluation/eval_turtlebot.py": "566196a13a8aa2681e5bbe5002d63ebbf36471ab82c2485a1092eaed73090279",
+    "neural_clbf/evaluation/generate_f16_monitor_data.py": "bcf22f1dc4d409c9585a9c52236462d8836243dbbfa6111f3e28416cfd40b005",
+    "neural_clbf/evaluation/generate_pendulum_monitor_data.py": "b632f9050d22e2ce420d662f2418e43a6394cebc234715c3f7f980e04b970581",
+    "neural_clbf/evaluation/numpy_dynamics.py": "b4c4f3ab4023f8e61abdd0471f9b9e02a190f0de886b8a0441e3b4264fd57674",
+    "neural_clbf/evaluation/run_f16_study.py": "5e46a6fe3e21e72a2b090ebcc005f7592da3088974b3946af9e60d21cd4b5079",
+    "neural_clbf/evaluation/sequence_dynamics.py": "d006ba81fdf66c0ea7fdf374cf73a9dcb3eb8146ac53875379f887935af4c74f",
+    "neural_clbf/evaluation/train_f16_monitor_variants.py": "a6013f2c63f40cd974ca19df4fa60913c0bc50063860d98fd5470adc231a8551",
+    "neural_clbf/evaluation/train_f16_neural_monitor.py": "269d4b9cf9e68e630b17a596fc83db68d465bffa30f2713e731006e2adbf0bb3"
+  },
+  "stages": {
+    "generate": {
+      "command": [
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/.venv39/bin/python",
+        "-m",
+        "neural_clbf.evaluation.generate_f16_monitor_data",
+        "--aerobench-path",
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/data/AeroBenchVVPython",
+        "--out-dir",
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_data/f16_20261128_resumed",
+        "--train-episodes",
+        "300",
+        "--val-episodes",
+        "60",
+        "--test-episodes",
+        "200",
+        "--duration-s",
+        "15",
+        "--seed",
+        "20261124"
+      ],
+      "started_unix": 1795891111.3516648,
+      "state": "complete",
+      "exit_code": 0,
+      "elapsed_s": 257.4160921573639
+    },
+    "train": {
+      "command": [
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/.venv39/bin/python",
+        "-m",
+        "neural_clbf.evaluation.train_f16_monitor_variants",
+        "--data-dir",
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_data/f16_20261128_resumed",
+        "--output-dir",
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_models/f16_20261128_resumed",
+        "--epochs",
+        "60",
+        "--batch-size",
+        "256",
+        "--hidden-size",
+        "128",
+        "--history",
+        "4",
+        "--rollout-steps",
+        "25",
+        "--validation-horizon",
+        "50",
+        "--seed",
+        "20261124"
+      ],
+      "started_unix": 1795891368.7695029,
+      "state": "complete",
+      "exit_code": 0,
+      "elapsed_s": 2086.911333322525
+    },
+    "evaluate": {
+      "command": [
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/.venv39/bin/python",
+        "-m",
+        "neural_clbf.evaluation.eval_f16_neural_monitors",
+        "--data-dir",
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_data/f16_20261128_resumed",
+        "--variants-dir",
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_models/f16_20261128_resumed",
+        "--output-dir",
+        "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/monitor_results/f16_20261128_resumed",
+        "--horizons",
+        "25",
+        "50",
+        "100",
+        "--degrees",
+        "1",
+        "2",
+        "3"
+      ],
+      "started_unix": 1795893455.682554,
+      "state": "complete",
+      "exit_code": 0,
+      "elapsed_s": 75.65654587745667
+    }
+  },
+  "state": "complete",
+  "elapsed_s": 2420.0179810523987
+}

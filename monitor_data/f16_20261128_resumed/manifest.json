@@ -1,0 +1,152 @@
+{
+  "seed": 20261124,
+  "aerobench_path": "/Users/hesselsieburgh/Documents/Repositories/FMAI_project/data/AeroBenchVVPython",
+  "aerobench_git_revision": "94d44641d56c0881d789208fb8a9deb840a422e3",
+  "controller": "GcasAutopilot(init_mode='waiting', gain_str='old')",
+  "step_s": 0.03333333333333333,
+  "duration_s": 15.0,
+  "state_order_physical": [
+    "vt",
+    "alpha",
+    "beta",
+    "phi",
+    "theta",
+    "psi",
+    "P",
+    "Q",
+    "R",
+    "pn",
+    "pe",
+    "alt",
+    "pow"
+  ],
+  "trajectory_states_dims": "16 = 13 physical + 3 controller integrator states (hidden); episodes padded with NaN after `lengths` valid states",
+  "early_termination": "an episode ends at its last valid state when AeroBench raises SimModelError (aircraft left the model range)",
+  "pairs_dims": "13 physical dims only",
+  "initial_state_sampling": {
+    "alt_range_ft": [
+      1200.0,
+      3500.0
+    ],
+    "vt_range_ft_s": [
+      450.0,
+      650.0
+    ],
+    "alpha_range_rad": [
+      0.02,
+      0.055
+    ],
+    "phi_range_rad": [
+      -1.5707963267948966,
+      1.5707963267948966
+    ],
+    "theta_range_rad": [
+      -1.2566370614359172,
+      0.3141592653589793
+    ],
+    "psi_range_rad": [
+      -3.141592653589793,
+      3.141592653589793
+    ],
+    "beta": 0.0,
+    "pqr": 0.0,
+    "pn_pe": 0.0,
+    "pow": 9.0
+  },
+  "safety": "unsafe when alt < 1000.0 ft or alt > 45000.0 ft",
+  "uniform_sampling": {
+    "box": "per-dimension min/max of the training trajectories",
+    "lower": [
+      200.9013631111848,
+      -0.015276265975212469,
+      -0.06694450989266672,
+      -1.5579100725506323,
+      -1.2571064258241604,
+      -3.4156302151458457,
+      -2.342523440609958,
+      -0.3916988354900206,
+      -0.1268959608501652,
+      -9440.531679356322,
+      -9105.40156228983,
+      -2513.755605282736,
+      9.0
+    ],
+    "upper": [
+      762.16023852433,
+      0.6713474123877363,
+      0.03269872449670314,
+      1.5655080602499278,
+      1.5247300363726923,
+      3.6896382941489305,
+      2.274610932466202,
+      0.7809519587940699,
+      0.1670097889726357,
+      9036.093790425277,
+      9443.125656177723,
+      6806.967978033072,
+      9.059129981912267
+    ],
+    "gcas_mode": "mixed",
+    "integrator_states": "0",
+    "pairs": {
+      "train": 132458,
+      "val": 26156
+    },
+    "failed_draws_redrawn": {
+      "train": 266,
+      "val": 56
+    }
+  },
+  "split_info": {
+    "train": {
+      "episodes": 300,
+      "transitions": 132458,
+      "terminated_early_episodes": 30,
+      "violating_episodes": 159,
+      "violating_fraction": 0.53,
+      "unsafe_state_fraction": 0.4066798234381356,
+      "first_unsafe_step_percentiles_10_50_90": [
+        29.6,
+        79.0,
+        128.20000000000002
+      ]
+    },
+    "val": {
+      "episodes": 60,
+      "transitions": 26156,
+      "terminated_early_episodes": 6,
+      "violating_episodes": 30,
+      "violating_fraction": 0.5,
+      "unsafe_state_fraction": 0.3932712847116265,
+      "first_unsafe_step_percentiles_10_50_90": [
+        36.400000000000006,
+        78.5,
+        144.3
+      ]
+    },
+    "test": {
+      "episodes": 200,
+      "transitions": 88261,
+      "terminated_early_episodes": 18,
+      "violating_episodes": 97,
+      "violating_fraction": 0.485,
+      "unsafe_state_fraction": 0.36787963057166434,
+      "first_unsafe_step_percentiles_10_50_90": [
+        29.800000000000004,
+        85.0,
+        137.00000000000003
+      ]
+    }
+  },
+  "elapsed_wall_s": 256.9,
+  "files_sha256": {
+    "trajectory_test.npz": "21f2cd3d80bacb4e4f14e8304fb86ba7f2734cd866b51c826e89e22662ca4d46",
+    "trajectory_test_pairs.npz": "b23a7175fd4ec9a78f3da9e9388f367e1d9c9b37e6f27e70517bd750fd47ae08",
+    "trajectory_train.npz": "437ca218eb7a5c47bbfbe2ff306a001e27a763a4cfc8eb94521305632a9606c8",
+    "trajectory_train_pairs.npz": "ba9187acf7b9e0672a13009a5325488606be3a50b5ff4a6951e190596c18a6ef",
+    "trajectory_val.npz": "68d283226ffc58a1504dfbb0c380d9b86fd2568aa4ab4438aaa2738bed856db1",
+    "trajectory_val_pairs.npz": "eb47e021aaae9f5bd749910eb77e44378bc923a45f9c4ea219407723a8af9088",
+    "uniform_train_pairs.npz": "a1d04bfb62a489db7790da08306fa5014e034aa5936c6628579ee49ee299ddd2",
+    "uniform_val_pairs.npz": "7c8aa4912805a4fcb37de6422b35f15c0b3e3265d4537c7acb7ea27a742a97b8"
+  }
+}
